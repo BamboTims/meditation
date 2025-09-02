@@ -1,5 +1,6 @@
 import { ClerkProvider, useAuth } from "@clerk/clerk-expo";
 import { tokenCache } from "@clerk/clerk-expo/token-cache";
+import { ElevenLabsProvider } from "@elevenlabs/react-native";
 import { Stack } from "expo-router";
 
 function RootLayoutWithAuth() {
@@ -10,7 +11,7 @@ function RootLayoutWithAuth() {
   }
 
   return (
-    <Stack>
+    <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={isSignedIn}>
         <Stack.Screen name="(protected)" />
       </Stack.Protected>
@@ -23,11 +24,13 @@ function RootLayoutWithAuth() {
 
 export default function RootLayout() {
   return (
-    <ClerkProvider
-      tokenCache={tokenCache}
-      publishableKey="pk_test_bWFnbmV0aWMtYmVuZ2FsLTY1LmNsZXJrLmFjY291bnRzLmRldiQ"
-    >
-      <RootLayoutWithAuth />
-    </ClerkProvider>
+    <ElevenLabsProvider>
+      <ClerkProvider
+        tokenCache={tokenCache}
+        publishableKey="pk_test_bWFnbmV0aWMtYmVuZ2FsLTY1LmNsZXJrLmFjY291bnRzLmRldiQ"
+      >
+        <RootLayoutWithAuth />
+      </ClerkProvider>
+    </ElevenLabsProvider>
   );
 }
